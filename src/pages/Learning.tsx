@@ -14,6 +14,7 @@ import {
 
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
+import VideoEmbed from "@/components/learning/VideoEmbed";
 import VideoPlaceholder from "@/components/learning/VideoPlaceholder";
 import { Button } from "@/components/ui/button";
 
@@ -48,40 +49,15 @@ const lessonVideos = [
   },
 ];
 
-const assemblyVideos = [
-  {
-    label: "Assembly 1",
-    title: "What's in the Kit",
-    icon: Wrench,
-    tint: "secondary" as const,
-    description:
-      "Every part laid out and named, plus the tools each group needs on the table before they start.",
-  },
-  {
-    label: "Assembly 2",
-    title: "Winding the Coils",
-    icon: Zap,
-    tint: "primary" as const,
-    description:
-      "Winding the six copper coils by hand, keeping the turns tight and even, and why the winding direction matters once they are wired together.",
-  },
-  {
-    label: "Assembly 3",
-    title: "Rotor, Stator and Magnets",
-    icon: Magnet,
-    tint: "secondary" as const,
-    description:
-      "Loading the twelve magnets into the rotor and seating the coils so they face it, with the gap kept small enough to get a usable reading.",
-  },
-  {
-    label: "Assembly 4",
-    title: "Gears and First Light",
-    icon: PlugZap,
-    tint: "primary" as const,
-    description:
-      "Fitting the gear train, closing up the housing and turning the crank until the LED lights for the first time.",
-  },
-];
+const assemblyVideo = {
+  label: "Assembly",
+  title: "NextSpark Hand-crank Generator Assembly Tutorial",
+  icon: Wrench,
+  tint: "secondary" as const,
+  youTubeId: "xAA_9O5aW8E",
+  description:
+    "The whole build, from an unopened kit to a lit LED: every part named, winding the six copper coils by hand, loading the twelve magnets into the rotor and seating the coils against it, then fitting the gear train and closing up the housing. Each step is marked out along the video, so a group can scrub straight to the part they are on.",
+};
 
 const curriculumLinks = [
   {
@@ -217,7 +193,7 @@ const Learning = () => {
               </p>
 
               <p className="text-lg text-muted-foreground animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
-                The videos are still being filmed. The placeholders below show what each one will cover, and they will be replaced as the recordings are finished. Lessons for future kits will be added to this page too.
+                The assembly video is finished and plays below. The lesson videos are still being filmed, and their placeholders show what each one will cover until the recordings are done. Lessons for future kits will be added to this page too.
               </p>
             </div>
           </div>
@@ -257,14 +233,12 @@ const Learning = () => {
                 <h2>Assembly Videos</h2>
               </div>
               <p className="text-xl text-muted-foreground">
-                The build itself, step by step, so a group that falls behind can catch up without stopping the room.
+                The whole build in one video, step by step, so a group that falls behind can catch up without stopping the room.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
-              {assemblyVideos.map((video) => (
-                <VideoPlaceholder key={video.title} {...video} />
-              ))}
+            <div className="max-w-4xl">
+              <VideoEmbed {...assemblyVideo} />
             </div>
           </div>
         </section>
